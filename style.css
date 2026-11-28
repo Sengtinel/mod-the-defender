@@ -1,0 +1,22 @@
+/* Page chrome only: the game itself is drawn on the canvas. */
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #f6dfc6 0%, #d9b48c 85%);
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+body { display: grid; place-items: center; }
+
+canvas {
+  display: block;
+  aspect-ratio: 480 / 854;               /* must match CFG.W / CFG.H */
+  width: min(100vw, calc(100vh * 480 / 854));
+  width: min(100vw, calc(100dvh * 480 / 854));
+  touch-action: none;                    /* stops the browser scrolling while the player drags */
+}
+
+/* On big screens, frame the game like an arcade cabinet screen. */
+@media (min-width: 700px) {
+  canvas { border-radius: 22px; box-shadow: 0 0 0 3px #3a145033, 0 20px 80px #3a145066; }
+}
